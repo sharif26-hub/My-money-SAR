@@ -74,7 +74,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,collection,doc,getDocs,addDoc,setDoc,deleteDoc,onSnapshot,collectionGroup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAvSpCP2LxJNHb9lJfgalRjDG4nvtpyAsk",authDomain:"my-money-sar.firebaseapp.com",projectId:"my-money-sar",storageBucket:"my-money-sar.firebasestorage.app",messagingSenderId:"124426455417",appId:"1:124426455417:web:3ba5bca3b9237c19f547a8",measurementId:"G-SEC6ECJJ74"};
-const ADMIN_EMAIL="sharifmiah.ks@gmail.com",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const ADMIN_EMAIL="sharifcomputer.net@gmail.com",ADMIN_UID="ZQzuEFDAr0UCPy1B66edYDWdLum1",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 const now=new Date(),pad=n=>String(n).padStart(2,"0"),todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" SAR";
 const labels={salary:"মাসিক বেতন",extra:"এক্সট্রা ইনকাম",tips:"টিপস জমা",expense:"খরচ"};
 let currentUser=null,isAdmin=false,data=[],allAdminRows=[],unsub=null,registrationBusy=false;
@@ -100,29 +100,35 @@ $("countryCode").innerHTML=countries.map(([n,c])=>`<option value="${c}" ${c==="+
 function fullPhone(){return $("countryCode").value+$("regPhone").value.replace(/\D/g,"");}
 $("registerBtn").onclick=async()=>{
  if(registrationBusy)return;
- const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPassword").value,phone=fullPhone();
+ const name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),pass=$("regPassword").value,phone=fullPhone();
  if(!name||!email||!pass||$("regPhone").value.trim()===""){msg("নাম, মোবাইল, ইমেইল ও পাসওয়ার্ড পূরণ করুন।");return;}
  if(pass.length<6){msg("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");return;}
- if(!/^\\+\\d{8,15}$/.test(phone)){msg("দেশের কোডসহ সঠিক মোবাইল নম্বর লিখুন।");return;}
+ if(!/^\+\d{8,15}$/.test(phone)){msg("দেশের কোডসহ সঠিক মোবাইল নম্বর লিখুন।");return;}
  if(auth.currentUser){msg("আগের অ্যাকাউন্ট থেকে লগআউট করে নতুন রেজিস্ট্রেশন করুন।");return;}
  registrationBusy=true;$("registerBtn").disabled=true;
+ let createdUser=null;
  try{
-   msg("ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি হচ্ছে...");
+   msg("১/২: অ্যাকাউন্ট তৈরি হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।");
    const result=await createUserWithEmailAndPassword(auth,email,pass);
+   createdUser=result.user;
+   msg("২/২: আপনার প্রোফাইল সংরক্ষণ হচ্ছে...");
    await updateProfile(result.user,{displayName:name});
    await setDoc(doc(db,"users",result.user.uid,"profile","info"),{
      uid:result.user.uid,name,email:result.user.email,phone,createdAt:new Date().toISOString()
    },{merge:true});
-   msg("রেজিস্ট্রেশন সম্পন্ন হয়েছে। স্বাগতম!");
-   location.reload();
- }catch(e){msg(err(e));}
+   msg("রেজিস্ট্রেশন সফল হয়েছে। স্বাগতম!");
+   setTimeout(()=>location.reload(),700);
+ }catch(e){
+   if(createdUser){msg("আপনার অ্যাকাউন্ট তৈরি হয়েছে, তবে প্রোফাইল সংরক্ষণে সমস্যা: "+(e.message||"আবার লগইন করুন।"));}
+   else{msg(err(e));}
+ }
  finally{registrationBusy=false;$("registerBtn").disabled=false;}
 };
 $("logoutBtn").onclick=async()=>{if(confirm("লগআউট করবেন?"))await signOut(auth);};
 onAuthStateChanged(auth,async user=>{
  if(unsub){unsub();unsub=null;}currentUser=user;data=[];allAdminRows=[];
  if(!user){document.body.classList.remove("logged-in");return;}
- isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
+ isAdmin=(user.uid===ADMIN_UID)||(user.email||"").toLowerCase()===ADMIN_EMAIL;
  document.body.classList.add("logged-in");$("name").textContent=user.displayName||user.email?.split("@")[0]||"ব্যবহারকারী";$("roleTag").textContent=isAdmin?"Admin":"User";$("adminTab").classList.toggle("hidden",!isAdmin);
  $("profileInfo").textContent=`${user.displayName||""} · ${user.email||""} · ${user.phoneNumber||"মোবাইল যাচাই হয়নি"}`;$("syncStatus").textContent="ডেটা লোড হচ্ছে...";
  try{
