@@ -131,11 +131,11 @@ onAuthStateChanged(auth,async user=>{
  document.body.classList.add("logged-in");$("name").textContent=user.displayName||user.email?.split("@")[0]||"ব্যবহারকারী";$("roleTag").textContent=isAdmin?"Admin":"User";$("adminTab").classList.toggle("hidden",!isAdmin);
  $("profileInfo").textContent=`${user.displayName||""} · ${user.email||""} · ${user.phoneNumber||"মোবাইল যাচাই হয়নি"}`;$("syncStatus").textContent="ডেটা লোড হচ্ছে...";
  try{
-  const profileRef=doc(db,"users",user.uid,"profile","info");
-  await setDoc(profileRef,{uid:user.uid,name:user.displayName||user.email?.split("@")[0]||"ব্যবহারকারী",email:user.email||"",phone:user.phoneNumber||""},{merge:true});
-  const col=collection(db,"users",user.uid,"transactions"),snap=await getDocs(col);data=snap.docs.map(d=>({...d.data(),id:d.id}));draw();drawTx();
+  const col=collection(db,"users",user.uid,"transactions");
+  const tasks=[getDocs(col)];
+  if(isAdmin)tasks.push(loadAdminData());
+  const [snap]=await Promise.all(tasks);data=snap.docs.map(d=>({...d.data(),id:d.id}));draw();drawTx();
   unsub=onSnapshot(col,s=>{data=s.docs.map(d=>({...d.data(),id:d.id}));draw();drawTx();$("syncStatus").textContent="☁️ অনলাইনে সিঙ্ক হয়েছে";},e=>$("syncStatus").textContent="সিঙ্ক সমস্যা: "+e.message);
-  if(isAdmin)await loadAdminData();
  }catch(e){$("syncStatus").textContent="ডেটা লোড হয়নি: "+e.message;}
 });
 function show(id){["home","transactions","analysis","settings","admin"].forEach(s=>$(s).classList.toggle("hidden",s!==id));if(id==="transactions")drawTx();if(id==="analysis")report();if(id==="admin"&&isAdmin)loadAdminData();}
