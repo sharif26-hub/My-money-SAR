@@ -29,6 +29,9 @@ input,select{padding:11px;border:1px solid #d4e1d7;border-radius:10px;width:100%
 body:not(.logged-in) header,body:not(.logged-in) main,body:not(.logged-in) .tabs{display:none!important}body.logged-in #auth{display:none!important}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
 @media print{header,.tabs,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none}}
+
+/* App viewport: dashboard content scrolls inside the available screen area. */
+@media screen{body.logged-in{height:100dvh;overflow:hidden}body.logged-in main{height:calc(100dvh - 142px);max-height:calc(100dvh - 142px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}body.logged-in header{position:relative}}
 </style>
 </head>
 <body>
