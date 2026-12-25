@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "My Money SAR",
-  "short_name": "My Money SAR",
+  "name": "My Money",
+  "short_name": "My Money",
   "description": "ব্যক্তিগত আয়-ব্যয়ের হিসাব",
   "start_url": "./",
   "scope": "./",
