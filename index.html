@@ -40,7 +40,7 @@ body:not(.logged-in) header,body:not(.logged-in) main,body:not(.logged-in) .tabs
 <div id="loginBox"><h2>পাসওয়ার্ড দিয়ে লগইন</h2>
 <input id="loginEmail" type="hidden" value="sharifmiah.ks@gmail.com" autocomplete="username">
 <label>পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
-<button id="loginBtn" style="width:100%;margin-top:14px">লগইন</button>
+<button id="loginBtn" type="button" style="width:100%;margin-top:14px">লগইন</button>
 <p class="muted" style="margin-top:14px">আপনার আগের অ্যাকাউন্ট ব্যবহার হবে।</p>
 </div>
 <div id="signupBox" class="hidden"><h2>নতুন অ্যাকাউন্ট</h2>
@@ -81,7 +81,7 @@ import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmai
 import {getFirestore,collection,doc,getDocs,addDoc,setDoc,deleteDoc,onSnapshot,collectionGroup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAvSpCP2LxJNHb9lJfgalRjDG4nvtpyAsk",authDomain:"my-money-sar.firebaseapp.com",projectId:"my-money-sar",storageBucket:"my-money-sar.firebasestorage.app",messagingSenderId:"124426455417",appId:"1:124426455417:web:3ba5bca3b9237c19f547a8",measurementId:"G-SEC6ECJJ74"};
 const ADMIN_EMAIL="sharifmiah.ks@gmail.com",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-await setPersistence(auth,browserLocalPersistence);
+try{await setPersistence(auth,browserLocalPersistence);}catch(persistenceError){console.warn("Auth persistence unavailable; continuing with default persistence.",persistenceError);}
 const now=new Date(),pad=n=>String(n).padStart(2,"0"),todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" SAR";
 const labels={salary:"মাসিক বেতন",extra:"এক্সট্রা ইনকাম",tips:"টিপস জমা",expense:"খরচ"};
 let currentUser=null,isAdmin=false,data=[],allAdminRows=[],unsub=null,registrationBusy=false;
@@ -100,7 +100,7 @@ function err(e){const m={
  "auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। পরে আবার চেষ্টা করুন।",
  "auth/operation-not-allowed":"Firebase Authentication-এ Email/Password provider চালু করুন।"
 };return m[e.code]||e.message||"সমস্যা হয়েছে।";}
-$("loginBtn").onclick=async()=>{try{msg("লগইন হচ্ছে...");await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}catch(e){msg(err(e));}};
+$("loginBtn").onclick=async()=>{const btn=$("loginBtn");try{btn.disabled=true;msg("লগইন হচ্ছে...");const email=$("loginEmail").value.trim();const password=$("loginPassword").value;if(!email||!password){msg("পাসওয়ার্ড লিখুন।");return;}await signInWithEmailAndPassword(auth,email,password);}catch(e){console.error("My Money SAR login error:",e);msg(err(e));}finally{btn.disabled=false;}};
 $("adminLoginBtn").onclick=async()=>{if($("adminEmail").value.trim().toLowerCase()!==ADMIN_EMAIL){msg("এই ইমেইলটি নির্ধারিত অ্যাডমিন ইমেইল নয়।");return;}try{msg("অ্যাডমিন লগইন হচ্ছে...");await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);}catch(e){msg(err(e));}};
 const countries=[["Saudi Arabia","+966"],["Bangladesh","+880"],["United Arab Emirates","+971"],["Kuwait","+965"],["Qatar","+974"],["Bahrain","+973"],["India","+91"],["Pakistan","+92"],["Nepal","+977"],["Sri Lanka","+94"],["United States","+1"],["Canada","+1"],["United Kingdom","+44"],["Australia","+61"],["New Zealand","+64"],["Philippines","+63"],["Indonesia","+62"],["Malaysia","+60"],["Singapore","+65"],["Oman","+968"],["Jordan","+962"],["Egypt","+20"],["Turkey","+90"],["South Africa","+27"],["Germany","+49"],["France","+33"],["Italy","+39"],["Spain","+34"],["Netherlands","+31"],["Japan","+81"],["South Korea","+82"],["China","+86"],["Thailand","+66"],["Vietnam","+84"],["Nigeria","+234"],["Kenya","+254"],["Ethiopia","+251"],["Afghanistan","+93"],["Iran","+98"],["Iraq","+964"],["Yemen","+967"],["Morocco","+212"],["Brazil","+55"],["Mexico","+52"],["Russia","+7"]];
 $("countryCode").innerHTML=countries.map(([n,c])=>`<option value="${c}" ${c==="+966"?"selected":""}>${n} ${c}</option>`).join("");
