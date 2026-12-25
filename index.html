@@ -60,17 +60,27 @@ body:not(.logged-in) header,body:not(.logged-in) main,body:not(.logged-in) .tabs
 </div><p class="muted" style="text-align:center">Green Premium · Secure personal finance tracker</p></section>
 <script>
 (function(){
- const btn=document.getElementById("loginBtn"),pass=document.getElementById("loginPassword"),status=document.getElementById("authMessage");
- if(!btn)return;
- btn.addEventListener("click",async function(){
+ const pass=document.getElementById("loginPassword"),status=document.getElementById("authMessage");
+ function startLogin(){
+   const btn=document.getElementById("loginBtn");
+   if(!btn||btn.disabled)return;
+   status.textContent="লগইন বাটন কাজ করছে; সংযোগ পরীক্ষা হচ্ছে...";
    if(typeof window.__myMoneyLogin!=="function"){
-     status.textContent="Firebase সংযোগ চালু হয়নি। Chrome-এ পেজটি Refresh করুন; তবুও না হলে স্ক্রিপ্ট/নেটওয়ার্ক সংযোগ পরীক্ষা করতে হবে।";
+     status.textContent="Firebase সংযোগ চালু হয়নি। ইন্টারনেট চালু রেখে Refresh করুন।";
      return;
    }
-   btn.disabled=true;status.textContent="লগইন হচ্ছে...";
-   try{await window.__myMoneyLogin(pass.value);}
-   catch(e){status.textContent=e&&e.message?e.message:"লগইন করা যায়নি।";}
-   finally{btn.disabled=false;}
+   btn.disabled=true;
+   status.textContent="লগইন হচ্ছে...";
+   window.__myMoneyLogin(pass.value).catch(function(e){
+     status.textContent=e&&e.message?e.message:"লগইন করা যায়নি।";
+   }).finally(function(){btn.disabled=false;});
+ }
+ document.addEventListener("click",function(e){
+   if(e.target&&e.target.closest&&e.target.closest("#loginBtn"))startLogin();
+ });
+ pass.addEventListener("keydown",function(e){if(e.key==="Enter")startLogin();});
+ window.addEventListener("error",function(e){
+   if(e.message&&/firebase|module|import/i.test(e.message))status.textContent="লগইন সংযোগে সমস্যা: "+e.message;
  });
 })();
 </script>
