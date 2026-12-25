@@ -54,7 +54,50 @@
 #reports>p:not(.muted) b{font-size:18px}
 @media(max-width:390px){#reports{padding:11px}#reports>.row:nth-child(2){gap:8px;padding:10px}#reports>.row:first-child h2{font-size:19px}#reportTitle h3{font-size:16px}}
 @media print{#reports{border:0;background:#fff;padding:0}#reports>.row:nth-child(2),#reports>.row:first-child,.noprint{display:none!important}#reportTitle{border:0;background:#fff;padding:0}#reports .scroll{overflow:visible;border:0}#reports table{min-width:0;font-size:10px}#reports td,#reports th{padding:6px}}
-.form-head{align-items:center!important;gap:7px;margin-bottom:12px}.form-head h3{margin:0;flex:1;min-width:0;font-size:18px}.form-head #formBack{flex:0 0 auto;padding:7px 9px;font-size:12px}#entryRecords .row:first-child{align-items:center}#entryRecords h2{font-size:19px;margin:0;flex:1}#recordsList .card{margin:10px 0}#recordsList .row>*{min-width:0}</style></head><body>
+.form-head{align-items:center!important;gap:7px;margin-bottom:12px}.form-head h3{margin:0;flex:1;min-width:0;font-size:18px}.form-head #formBack{flex:0 0 auto;padding:7px 9px;font-size:12px}#entryRecords .row:first-child{align-items:center}#entryRecords h2{font-size:19px;margin:0;flex:1}#recordsList .card{margin:10px 0}#recordsList .row>*{min-width:0}
+/* Login page redesigned to match the approved green-and-gold reference */
+#auth{display:block;width:100%;max-width:none;min-height:100svh;padding:18px 20px 34px;background:radial-gradient(ellipse at 50% 5%,#078d2c 0,#00591b 52%,#003b13 100%);overflow:hidden}
+#auth:before{content:"";position:absolute;left:-12%;right:-12%;top:210px;height:110px;border-top:22px solid #f5d52e;border-radius:50%;transform:rotate(-7deg);opacity:.95;pointer-events:none}
+#auth .auth-brand{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;gap:18px;max-width:900px;margin:20px auto 28px;text-align:left;font-size:inherit}
+#auth .auth-brand-logo{width:clamp(88px,17vw,150px);height:auto;margin:0;flex:none}
+#auth .auth-brand-copy{min-width:0}
+#auth .auth-brand-name{font-size:clamp(30px,7vw,64px);line-height:1.04;white-space:nowrap;letter-spacing:-1.5px}
+#auth .auth-tagline{font-size:clamp(16px,3.6vw,28px);font-weight:800;margin-top:9px;white-space:nowrap;color:#fff}
+#auth .auth-lang{z-index:3;right:22px;top:18px;padding:9px 18px;font-size:17px;border-radius:30px}
+#auth .card{position:relative;isolation:isolate;max-width:900px;min-height:520px;margin:0 auto 22px;padding:54px 42px 86px;border:3px solid #e8c323;border-radius:42px;background:linear-gradient(180deg,#fff 0%,#fff 72%,#f5ffec 100%);box-shadow:0 16px 34px #001d0b80;text-align:center;overflow:hidden}
+#auth .card:before{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-45px;height:155px;background:linear-gradient(165deg,transparent 0 25%,#f4d52c 25.5% 29%,#008b2b 29.5% 50%,#00531a 50.5% 100%);border-radius:48% 48% 0 0}
+#auth .card:after{content:"";position:absolute;z-index:-1;right:24px;bottom:13px;width:180px;height:105px;opacity:.9;background:radial-gradient(ellipse at 50% 90%,#f4bd17 0 25%,transparent 26%),radial-gradient(ellipse at 72% 85%,#e9a900 0 23%,transparent 24%);pointer-events:none}
+#auth .auth-user{width:118px;height:118px;margin:-108px auto 12px;border:7px solid #f1c51c;background:#fff;box-shadow:0 4px 10px #5c470055}
+#auth .auth-title{font-size:clamp(34px,6vw,54px);margin:4px 0 24px;color:#00551a}
+#auth .card>label{font-size:17px;font-weight:700;color:#294d32}
+#auth .password-wrap{max-width:760px;margin:8px auto 0;padding:0 15px;border:2px solid #c8cfca;border-radius:22px}
+#auth .password-wrap>span{font-size:27px}
+#auth .password-wrap input{font-size:clamp(18px,3.5vw,26px);padding:18px 7px}
+#auth .password-wrap button{font-size:24px}
+#auth #loginBtn{max-width:760px;margin-top:26px;padding:19px 16px;border:1px solid #f5d948;border-radius:45px;background:linear-gradient(100deg,#00601b,#008a2b 52%,#00551a);font-size:clamp(22px,4vw,32px);box-shadow:0 7px 14px #00431835}
+#auth .auth-status{font-size:15px;margin:15px 0 0}
+#auth .auth-foot{font-size:clamp(16px,3vw,24px);margin:22px auto 0;color:#075c20}
+#auth .auth-secure-strip{display:flex;align-items:center;justify-content:center;gap:18px;max-width:760px;margin:8px auto 0;padding:13px 18px;border:3px solid #e7c52c;border-radius:45px;background:linear-gradient(90deg,#004a17,#007c22,#004a17);color:white;text-align:center;box-shadow:0 5px 15px #001b0a70;font-size:clamp(12px,2.6vw,20px)}
+#auth .auth-secure-strip span{font-size:25px}
+#auth .auth-secure-strip i{height:28px;width:2px;background:#e9cf43;flex:none}
+@media(max-width:600px){
+ #auth{padding:74px 14px 30px}
+ #auth .auth-lang{top:12px;right:14px;font-size:14px;padding:7px 15px}
+ #auth .auth-brand{gap:10px;margin:12px auto 24px;justify-content:flex-start;padding:0 4px}
+ #auth .auth-brand-logo{width:82px}
+ #auth .auth-brand-name{font-size:clamp(25px,7vw,38px);letter-spacing:-1px}
+ #auth .auth-tagline{font-size:clamp(13px,3.4vw,18px);white-space:normal;margin-top:5px}
+ #auth .card{min-height:470px;padding:48px 18px 82px;border-radius:34px;margin-bottom:15px}
+ #auth .auth-user{width:100px;height:100px;margin:-95px auto 9px;border-width:6px}
+ #auth .auth-title{font-size:36px;margin:5px 0 20px}
+ #auth .password-wrap input{font-size:17px;padding:15px 4px}
+ #auth #loginBtn{margin-top:22px;padding:17px}
+ #auth .auth-foot{font-size:15px}
+ #auth .auth-secure-strip{gap:9px;padding:10px 8px;font-size:11px;border-width:2px}
+ #auth .auth-secure-strip span{font-size:19px}
+ #auth .auth-secure-strip i{height:22px}
+}
+</style></head><body>
 <section id="auth" class="auth-wrap"><button type="button" id="authLanguageBtn" class="auth-lang">বাংলা ▾</button><div class="auth-brand"><svg class="auth-brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="sarRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff36a"/><stop offset=".48" stop-color="#e7a900"/><stop offset="1" stop-color="#fff4a0"/></linearGradient>
@@ -75,7 +118,7 @@
 <path d="M122 112 Q145 94 168 112" fill="none" stroke="#ffe36a" stroke-width="4"/>
 <circle cx="145" cy="108" r="13" fill="url(#sarCoin)" stroke="#fff08a" stroke-width="2"/>
 <text x="145" y="114" text-anchor="middle" font-size="15" font-weight="900" fill="#a05d00">﷼</text>
-</svg><div class="auth-brand-name">My Money <em>SAR</em></div><div class="auth-tagline">Your Personal Finance Tracker</div></div><div class="card"><img id="authProfilePhoto" class="auth-user" alt="Profile photo"><h1 class="auth-title" data-bn="লগইন" data-en="Login">লগইন</h1><input id="loginEmail" type="hidden" value="sharifmiah.ks@gmail.com"><label data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label><div class="password-wrap"><span>🔒</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড"><button type="button" id="togglePassword">◉</button></div><button id="loginBtn" data-bn="↪ লগইন" data-en="↪ Login">↪ লগইন</button><p id="authMessage" class="auth-status">ইন্টারনেট সংযোগ চালু রাখুন।</p><div class="auth-foot" data-bn="🔐 নিরাপদ ও ব্যক্তিগত | আপনার হিসাব, আপনার নিয়ন্ত্রণে" data-en="🔐 Secure & Private | Your Money, Your Control">🔐 নিরাপদ ও ব্যক্তিগত | আপনার হিসাব, আপনার নিয়ন্ত্রণে</div></div></section>
+</svg><div class="auth-brand-copy"><div class="auth-brand-name">My Money <em>SAR</em></div><div class="auth-tagline" data-bn="সঠিক হিসাব, সুন্দর জীবন" data-en="Accurate Accounts, Better Life">সঠিক হিসাব, সুন্দর জীবন</div></div></div><div class="card"><img id="authProfilePhoto" class="auth-user" alt="Profile photo"><h1 class="auth-title" data-bn="লগইন" data-en="Login">লগইন</h1><input id="loginEmail" type="hidden" value="sharifmiah.ks@gmail.com"><label data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label><div class="password-wrap"><span>🔒</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড"><button type="button" id="togglePassword">◉</button></div><button id="loginBtn" data-bn="↪ লগইন" data-en="↪ Login">↪ লগইন</button><p id="authMessage" class="auth-status">ইন্টারনেট সংযোগ চালু রাখুন।</p><div class="auth-foot" data-bn="আপনার ব্যক্তিগত অর্থ ব্যবস্থাপনা" data-en="Your Personal Finance Manager">আপনার ব্যক্তিগত অর্থ ব্যবস্থাপনা</div></div><div class="auth-secure-strip"><span>🔒</span><b data-bn="নিরাপদ ও ব্যক্তিগত" data-en="Secure & Private">নিরাপদ ও ব্যক্তিগত</b><i></i><b data-bn="আপনার হিসাব, আপনার নিয়ন্ত্রণে" data-en="Manage Your Money Smartly">আপনার হিসাব, আপনার নিয়ন্ত্রণে</b></div></section>
 <div class="app"><header class="top"><div class="hero"><svg class="brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR chart and coin logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="sarRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff36a"/><stop offset=".48" stop-color="#e7a900"/><stop offset="1" stop-color="#fff4a0"/></linearGradient>
@@ -136,8 +179,8 @@ function show(id){['home','history','reports','settings','entryRecords'].forEach
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show));
 $('logoutBtn').onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{if(unsub){unsub();unsub=null;}user=u;if(!u){document.body.classList.remove('logged-in');return;}document.body.classList.add('logged-in');$('headName').textContent=u.displayName||'Sharif Mia';$('profileName').value=u.displayName||'Sharif Mia';$('profileInfo').textContent=u.email||'';try{const pr=await getDocs(collection(db,'users',u.uid,'profile'));pr.forEach(d=>{const x=d.data();if(x.photoData){profilePhoto=x.photoData;setPhoto(profilePhoto);}});const c=collection(db,'users',u.uid,'transactions'),s=await getDocs(c);rows=s.docs.map(d=>({...d.data(),id:d.id}));draw();drawHistory();unsub=onSnapshot(c,s=>{rows=s.docs.map(d=>({...d.data(),id:d.id}));draw();drawHistory();toast('● অনলাইনে সিঙ্ক হয়েছে');},e=>toast('সিঙ্ক সমস্যা: '+e.message));toast('● ডেটা লোড হয়েছে');}catch(e){toast('ডেটা লোড সমস্যা: '+e.message);}});
-function monthRows(){const m=$('month').value;return rows.filter(x=>(x.type==='salary'?(x.salaryMonth||x.date?.slice(0,7)):x.date?.slice(0,7))===m);}
-function draw(){const a=monthRows(),sum=t=>a.filter(x=>x.type===t).reduce((v,x)=>v+Number(x.amount||0),0),income=sum('salary')+sum('extra')+sum('tips'),expense=sum('expense')+sum('family')+a.filter(x=>x.type==='debt'&&x.debtKind==='installment').reduce((v,x)=>v+Number(x.amount||0),0),saving=sum('saving'),balance=income-expense-saving;$('income').textContent=fmt(income);$('expense').textContent=fmt(expense);$('balance').textContent=fmt(balance);$('savingTotal').textContent=fmt(saving);$('legendExpense').textContent=fmt(expense);$('legendSaving').textContent=fmt(saving);$('legendBalance').textContent=fmt(balance);const pct=v=>income>0?Math.round(v/income*100):0;$('percentExpense').textContent='('+pct(expense)+'%)';$('percentSaving').textContent='('+pct(saving)+'%)';$('percentBalance').textContent='('+pct(balance)+'%)';const total=Math.max(income,1),p1=expense/total*100,p2=saving/total*100;$('donut').style.background='conic-gradient(#f32c22 0 '+p1+'%,#00bf31 '+p1+'% '+(p1+p2)+'%,#0876f4 '+(p1+p2)+'% 100%)';$('donut').dataset.total='SAR\n'+Math.round(income).toLocaleString('en-US');}
+function isSalaryRow(x){return x.type==='salary'||(x.salaryMonth!=null&&x.salaryMonth!=='');}function monthKey(v){if(!v)return '';const z=String(v);return /^\\d{4}-\\d{2}/.test(z)?z.slice(0,7):z;}function monthRows(){const m=$('month').value;return rows.filter(x=>(isSalaryRow(x)?monthKey(x.salaryMonth)||monthKey(x.date):monthKey(x.date))===m);}
+function draw(){const a=monthRows(),sum=t=>a.filter(x=>x.type===t).reduce((v,x)=>v+Number(x.amount||0),0),salaryIncome=a.filter(isSalaryRow).reduce((v,x)=>v+Number(x.amount||0),0),income=salaryIncome+sum('extra')+sum('tips'),expense=sum('expense')+sum('family')+a.filter(x=>x.type==='debt'&&x.debtKind==='installment').reduce((v,x)=>v+Number(x.amount||0),0),saving=sum('saving'),balance=income-expense-saving;$('income').textContent=fmt(income);$('expense').textContent=fmt(expense);$('balance').textContent=fmt(balance);$('savingTotal').textContent=fmt(saving);$('legendExpense').textContent=fmt(expense);$('legendSaving').textContent=fmt(saving);$('legendBalance').textContent=fmt(balance);const pct=v=>income>0?Math.round(v/income*100):0;$('percentExpense').textContent='('+pct(expense)+'%)';$('percentSaving').textContent='('+pct(saving)+'%)';$('percentBalance').textContent='('+pct(balance)+'%)';const total=Math.max(income,1),p1=expense/total*100,p2=saving/total*100;$('donut').style.background='conic-gradient(#f32c22 0 '+p1+'%,#00bf31 '+p1+'% '+(p1+p2)+'%,#0876f4 '+(p1+p2)+'% 100%)';$('donut').dataset.total='SAR\n'+Math.round(income).toLocaleString('en-US');}
 $('month').onchange=draw;
 document.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>{const t=b.dataset.entry;if(t==='report'){show('reports');return;}if(t==='salary'){showSalaryOptions();return;}if(t==='debt'){showDebtOptions();return;}openForm(t);});
 function showSalaryOptions(){const box=$('entry');box.classList.remove('hidden');box.innerHTML='<h3 data-bn="মাসিক বেতন ও এক্সট্রা" data-en="Monthly Salary & Extra">'+(lang==='bn'?'মাসিক বেতন ও এক্সট্রা':'Monthly Salary & Extra')+'</h3><div class="row"><button type="button" id="salaryOnly" style="flex:1;min-height:58px">💰 '+(lang==='bn'?'বেতন':'Salary')+'</button><button type="button" id="extraOnly" style="flex:1;min-height:58px">➕ '+(lang==='bn'?'একষ্টা এন্টি':'Extra Entry')+'</button></div><button type="button" class="secondary" id="cancelSalaryOptions" style="margin-top:10px">'+(lang==='bn'?'বন্ধ করুন':'Close')+'</button>';$('salaryOnly').onclick=()=>openForm('salary');$('extraOnly').onclick=()=>openForm('extra');$('cancelSalaryOptions').onclick=()=>box.classList.add('hidden');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
