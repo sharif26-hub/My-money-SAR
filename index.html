@@ -488,6 +488,26 @@
  #auth .card{padding:0 48px 125px!important}
 }
 
+
+/* Header spacing and saved profile photo in centered login avatar */
+#auth .auth-brand{margin-top:24px!important;margin-bottom:70px!important}
+#auth .auth-brand-logo{width:clamp(82px,20vw,150px)!important}
+#auth .auth-brand-name{font-size:clamp(29px,7.7vw,66px)!important}
+#auth .auth-tagline{margin-top:8px!important;font-size:clamp(14px,3.7vw,27px)!important}
+#auth .auth-user{position:relative!important;z-index:4!important;display:block!important;width:116px!important;height:116px!important;margin:-60px auto 10px!important;border:7px solid #e8c52b!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;background:#fff!important;box-shadow:0 5px 14px #4d390055!important}
+@media(max-width:600px){
+ #auth .auth-brand{margin-top:22px!important;margin-bottom:66px!important;gap:9px!important}
+ #auth .auth-brand-logo{width:clamp(78px,20vw,92px)!important}
+ #auth .auth-brand-name{font-size:clamp(27px,7.4vw,37px)!important}
+ #auth .auth-tagline{font-size:clamp(13px,3.5vw,16px)!important;margin-top:6px!important}
+ #auth .auth-user{width:108px!important;height:108px!important;margin-top:-56px!important;border-width:6px!important}
+}
+@media(max-width:370px){
+ #auth .auth-brand{margin-top:20px!important;margin-bottom:62px!important}
+ #auth .auth-brand-logo{width:70px!important}
+ #auth .auth-brand-name{font-size:25px!important}
+}
+
 </style></head><body>
 <section id="auth" class="auth-wrap"><button type="button" id="authLanguageBtn" class="auth-lang">বাংলা ▾</button><div class="auth-brand"><svg class="auth-brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
