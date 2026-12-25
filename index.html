@@ -37,13 +37,11 @@ body:not(.logged-in) header,body:not(.logged-in) main,body:not(.logged-in) .tabs
 <body>
 <section id="auth" class="auth-wrap"><div class="card">
 <div class="brand">💚 My Money SAR</div><p class="muted">আপনার ব্যক্তিগত আয়-ব্যয়ের হিসাব</p>
-<div id="loginBox"><h2>Welcome Back!</h2>
-<label>ইমেইল</label><input id="loginEmail" type="email" autocomplete="username" placeholder="আপনার ইমেইল">
-<label>পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+<div id="loginBox"><h2>পাসওয়ার্ড দিয়ে লগইন</h2>
+<input id="loginEmail" type="hidden" value="sharifmiah.ks@gmail.com" autocomplete="username">
+<label>পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
 <button id="loginBtn" style="width:100%;margin-top:14px">লগইন</button>
-<p class="muted">নতুন অ্যাকাউন্ট খুলতে রেজিস্ট্রেশন করুন।</p>
-<button class="secondary" id="showSignup" style="width:100%">নতুন অ্যাকাউন্ট / Register</button>
-<button class="secondary" id="showAdmin" style="width:100%;margin-top:8px">♛ Admin Login</button>
+<p class="muted" style="margin-top:14px">আপনার আগের অ্যাকাউন্ট ব্যবহার হবে।</p>
 </div>
 <div id="signupBox" class="hidden"><h2>নতুন অ্যাকাউন্ট</h2>
 <label>আপনার নাম</label><input id="regName" autocomplete="name" placeholder="পূর্ণ নাম">
