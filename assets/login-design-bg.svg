@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#075d27"/><stop offset=".55" stop-color="#03491f"/><stop offset="1" stop-color="#012f19"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff2a0"/><stop offset=".45" stop-color="#d9a51c"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#1b9b45" stop-opacity=".8"/><stop offset="1" stop-color="#03451e" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="720" height="1080" fill="url(#bg)"/>
+<ellipse cx="360" cy="190" rx="390" ry="300" fill="url(#glow)"/>
+<path d="M-80 850 Q170 650 360 850 T800 810" fill="none" stroke="#d5a72a" stroke-opacity=".16" stroke-width="3"/>
+<g opacity=".24" fill="none" stroke="url(#gold)" stroke-width="3"><circle cx="72" cy="930" r="110"/><circle cx="72" cy="930" r="88"/><circle cx="650" cy="160" r="88"/><circle cx="650" cy="160" r="68"/></g>
+<g transform="translate(360 150)">
+ <circle r="72" fill="#06451f" stroke="url(#gold)" stroke-width="8"/>
+ <circle r="57" fill="none" stroke="#f4d65c" stroke-width="2" opacity=".8"/>
+ <path d="M-40 28 L-40 -2 L-20 12 L2 -22 L23 -4 L43 -38" fill="none" stroke="#fff1a0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M-42 40 H44" stroke="#e9bd36" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="30" cy="-38" r="17" fill="url(#gold)" stroke="#fff4b2" stroke-width="2"/>
+ <text x="30" y="-32" font-size="18" text-anchor="middle" font-weight="900" fill="#754b00">﷼</text>
+</g>
+<text x="360" y="270" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#fff">My Money <tspan fill="#ffdc54">SAR</tspan></text>
+<text x="360" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff0b0">সঠিক হিসাব, সুন্দর জীবন</text>
+<g opacity=".75" fill="none" stroke="url(#gold)" stroke-width="5"><path d="M90 980 q45 -90 90 0 M540 980 q45 -90 90 0"/><circle cx="125" cy="900" r="25"/><circle cx="595" cy="900" r="25"/></g>
+<g transform="translate(360 1030)" fill="#fff0b0" opacity=".9"><path d="M-180 0h360" stroke="#d9b33d" stroke-width="2"/><text y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700">YOUR PERSONAL FINANCE MANAGER</text></g>
+</svg>
