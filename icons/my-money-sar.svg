@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 200" viewBox="0 0 200 200" role="img" aria-label="My Money SAR chart and coin logo" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sarRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff36a"/><stop offset=".48" stop-color="#e7a900"/><stop offset="1" stop-color="#fff4a0"/></linearGradient>
+ <linearGradient id="sarBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064c1b"/><stop offset=".55" stop-color="#00a92c"/><stop offset="1" stop-color="#003d17"/></linearGradient>
+ <linearGradient id="sarCoin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff27a"/><stop offset=".48" stop-color="#ffc400"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+</defs>
+<circle cx="98" cy="98" r="91" fill="url(#sarBg)" stroke="url(#sarRing)" stroke-width="7"/>
+<path d="M23 145 Q75 164 139 132" fill="none" stroke="#00e34a" stroke-width="9" stroke-linecap="round"/>
+<path d="M28 133 L28 112 Q28 106 34 106 H47 Q53 106 53 112 V133Z" fill="#f8c51b"/>
+<path d="M58 133 V88 Q58 82 64 82 H77 Q83 82 83 88 V133Z" fill="#f8c51b"/>
+<path d="M88 133 V65 Q88 59 94 59 H107 Q113 59 113 65 V133Z" fill="#f8c51b"/>
+<path d="M27 95 Q72 79 131 35" fill="none" stroke="#ffe46a" stroke-width="8" stroke-linecap="round"/>
+<path d="M115 34 L143 26 L136 54" fill="none" stroke="#ffe46a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="145" cy="133" rx="30" ry="13" fill="#a96500" stroke="#ffdf45" stroke-width="3"/>
+<path d="M115 132 V155 Q145 177 175 155 V132" fill="url(#sarCoin)" stroke="#b97800" stroke-width="3"/>
+<ellipse cx="145" cy="132" rx="30" ry="13" fill="url(#sarCoin)" stroke="#fff08a" stroke-width="3"/>
+<text x="145" y="151" text-anchor="middle" font-size="19" font-weight="900" fill="#17451c">SAR</text>
+<path d="M122 112 Q145 94 168 112" fill="none" stroke="#ffe36a" stroke-width="4"/>
+<circle cx="145" cy="108" r="13" fill="url(#sarCoin)" stroke="#fff08a" stroke-width="2"/>
+<text x="145" y="114" text-anchor="middle" font-size="15" font-weight="900" fill="#a05d00">﷼</text>
+</svg>
