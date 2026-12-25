@@ -508,6 +508,24 @@
  #auth .auth-brand-name{font-size:25px!important}
 }
 
+
+/* Keep the full logo + My Money SAR title + slogan above the profile portrait */
+#auth .auth-brand{margin-top:8px!important;margin-bottom:112px!important}
+#auth .auth-brand-copy{position:relative!important;z-index:2!important}
+#auth .auth-brand-name{white-space:nowrap!important}
+#auth .auth-tagline{display:block!important;white-space:normal!important}
+#auth .auth-user{margin-top:-58px!important;z-index:5!important}
+@media(max-width:600px){
+ #auth .auth-brand{margin-top:8px!important;margin-bottom:108px!important}
+ #auth .auth-brand-logo{width:clamp(78px,20vw,92px)!important}
+ #auth .auth-brand-name{font-size:clamp(27px,7.4vw,37px)!important}
+ #auth .auth-tagline{font-size:clamp(13px,3.5vw,16px)!important;margin-top:6px!important}
+ #auth .auth-user{margin-top:-56px!important}
+}
+@media(max-width:370px){
+ #auth .auth-brand{margin-top:8px!important;margin-bottom:102px!important}
+}
+
 </style></head><body>
 <section id="auth" class="auth-wrap"><button type="button" id="authLanguageBtn" class="auth-lang">বাংলা ▾</button><div class="auth-brand"><svg class="auth-brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
