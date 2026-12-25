@@ -81,7 +81,7 @@ import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmai
 import {getFirestore,collection,doc,getDocs,addDoc,setDoc,deleteDoc,onSnapshot,collectionGroup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAvSpCP2LxJNHb9lJfgalRjDG4nvtpyAsk",authDomain:"my-money-sar.firebaseapp.com",projectId:"my-money-sar",storageBucket:"my-money-sar.firebasestorage.app",messagingSenderId:"124426455417",appId:"1:124426455417:web:3ba5bca3b9237c19f547a8",measurementId:"G-SEC6ECJJ74"};
 const ADMIN_EMAIL="sharifmiah.ks@gmail.com",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-try{await setPersistence(auth,browserLocalPersistence);}catch(persistenceError){console.warn("Auth persistence unavailable; continuing with default persistence.",persistenceError);}
+setPersistence(auth,browserLocalPersistence).catch(persistenceError=>console.warn("Auth persistence unavailable; continuing with default persistence.",persistenceError));
 const now=new Date(),pad=n=>String(n).padStart(2,"0"),todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" SAR";
 const labels={salary:"মাসিক বেতন",extra:"এক্সট্রা ইনকাম",tips:"টিপস জমা",expense:"খরচ"};
 let currentUser=null,isAdmin=false,data=[],allAdminRows=[],unsub=null,registrationBusy=false;
