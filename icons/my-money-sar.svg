@@ -1,4 +1,4 @@
-<svg viewBox="0 0 200 200" viewBox="0 0 200 200" role="img" aria-label="My Money SAR chart and coin logo" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 200 200" role="img" aria-label="My Money SAR chart and coin logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="sarRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff36a"/><stop offset=".48" stop-color="#e7a900"/><stop offset="1" stop-color="#fff4a0"/></linearGradient>
  <linearGradient id="sarBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064c1b"/><stop offset=".55" stop-color="#00a92c"/><stop offset="1" stop-color="#003d17"/></linearGradient>
