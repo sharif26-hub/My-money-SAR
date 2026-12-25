@@ -116,6 +116,27 @@
 #auth #loginBtn{min-height:clamp(68px,8vw,94px);margin-top:30px;font-size:clamp(24px,4vw,36px)}
 #auth .auth-foot{margin-top:28px;font-size:clamp(16px,2.8vw,26px)}
 #auth .auth-secure-strip{width:min(100%,860px);margin:0 auto;padding:15px 18px;min-height:72px}
+/* User-provided login artwork: keep the form interactive above the image */
+#auth{width:100%;max-width:none;min-height:100svh;height:100svh;padding:0;margin:0;display:block;position:relative;overflow:hidden;background:#03451e url('./assets/login-design.webp') center center/100% 100% no-repeat}
+#auth .auth-brand,#auth .auth-secure-strip{display:none!important}
+#auth .auth-lang{z-index:5;top:2.2%;right:4%;background:#075d27;border:1.5px solid #e7c52c;color:#fff;font-size:13px;padding:6px 11px}
+#auth .card{position:absolute;top:41%;left:7%;width:86%;height:51%;margin:0;padding:0 7%;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+#auth .auth-user{width:clamp(74px,23vw,112px);height:clamp(74px,23vw,112px);margin:0 auto 2.2%;border:5px solid #dfb32a;box-shadow:0 2px 9px #593b0060}
+#auth .auth-title{font-size:clamp(26px,7vw,36px);line-height:1.15;margin:0 0 3%;color:#075d27}
+#auth .card label{text-align:left;color:#174b29;font-weight:750;font-size:14px;margin:2% 0 1%}
+#auth .password-wrap{min-height:50px;border:2px solid #d7c58b;border-radius:14px;background:#fff;padding:0 10px}
+#auth .password-wrap input{font-size:16px;padding:12px 4px}
+#auth #loginBtn{width:100%;margin:5% 0 0;padding:13px 12px;border:1px solid #e9c84b;border-radius:30px;background:linear-gradient(100deg,#00601b,#008a2b 52%,#00551a);font-size:19px}
+#auth .auth-status{font-size:12px;margin:8px 0 0;color:#a22}
+#auth .auth-foot{display:none}
+@media(max-width:390px){
+ #auth .card{top:41.5%;left:7%;width:86%;height:51%;padding:0 6%}
+ #auth .auth-user{width:82px;height:82px;margin-bottom:2%}
+ #auth .auth-title{font-size:29px}
+ #auth .card label{font-size:13px}
+ #auth .password-wrap{min-height:46px}
+ #auth #loginBtn{padding:12px;font-size:18px}
+}
 @media(max-width:600px){
  #auth{padding:62px 14px 26px}
  #auth .auth-brand{min-height:0;margin:18px auto 28px;padding:12px 2px 4px;gap:12px}
