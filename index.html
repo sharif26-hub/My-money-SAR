@@ -9,7 +9,7 @@
 .hero{position:relative;display:grid;grid-template-columns:clamp(66px,15vw,142px) minmax(0,1fr) clamp(68px,15vw,142px);align-items:center;gap:8px;min-height:112px}
 .brand-logo{width:100%;max-width:142px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 5px #001e08aa)}
 .hero-center{min-width:0}
-.brandline{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.brandline{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}.hero-center{padding-left:0}.brand-logo{display:block;filter:drop-shadow(0 3px 6px #001e08aa)}
 .brand{font-size:clamp(19px,5.3vw,44px);font-weight:950;letter-spacing:-1.2px;line-height:1.12;white-space:nowrap;text-shadow:0 2px 4px #002b0c80}
 .brand em{color:#ffdf00}
 .tagline{font-size:clamp(11px,3.5vw,25px);font-weight:600;line-height:1.25;margin-top:5px;white-space:normal}
@@ -23,7 +23,27 @@
 @media(min-width:600px){.hero{max-width:980px;margin:auto}.top{padding:22px 20px 17px}.slogan{max-width:520px}}
 </style></head><body>
 <section id="auth" class="auth-wrap"><div class="card"><div class="brand">💚 My Money <em>SAR</em></div><p class="muted">Your Personal Finance Tracker</p><h2>পাসওয়ার্ড দিয়ে লগইন</h2><input id="loginEmail" type="hidden" value="sharifmiah.ks@gmail.com"><label>পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড"><button id="loginBtn" style="width:100%;margin-top:14px">লগইন</button><p id="authMessage" class="auth-status">ইন্টারনেট সংযোগ চালু রাখুন।</p></div></section>
-<div class="app"><header class="top"><div class="hero"><img class="brand-logo" src="./icons/icon-192.png" alt="My Money SAR logo"><div class="hero-center"><div class="brandline"><div class="brand">My Money <em>SAR</em></div><button id="languageBtn" class="lang">বাংলা ▾</button></div><div class="tagline">Your Personal Finance Tracker</div></div><div class="hero-profile"><img id="headPhoto" class="profile" alt="Profile"><div class="profile-name" id="headName">Sharif Mia</div></div></div><div class="slogan">— সঠিক হিসাব, সুন্দর জীবন —</div><span class="muted sync-indicator" id="syncStatus">● অনলাইন সিঙ্ক</span></header>
+<div class="app"><header class="top"><div class="hero"><svg class="brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR chart and coin logo" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sarRing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff36a"/><stop offset=".48" stop-color="#e7a900"/><stop offset="1" stop-color="#fff4a0"/></linearGradient>
+ <linearGradient id="sarBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064c1b"/><stop offset=".55" stop-color="#00a92c"/><stop offset="1" stop-color="#003d17"/></linearGradient>
+ <linearGradient id="sarCoin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff27a"/><stop offset=".48" stop-color="#ffc400"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+</defs>
+<circle cx="98" cy="98" r="91" fill="url(#sarBg)" stroke="url(#sarRing)" stroke-width="7"/>
+<path d="M23 145 Q75 164 139 132" fill="none" stroke="#00e34a" stroke-width="9" stroke-linecap="round"/>
+<path d="M28 133 L28 112 Q28 106 34 106 H47 Q53 106 53 112 V133Z" fill="#f8c51b"/>
+<path d="M58 133 V88 Q58 82 64 82 H77 Q83 82 83 88 V133Z" fill="#f8c51b"/>
+<path d="M88 133 V65 Q88 59 94 59 H107 Q113 59 113 65 V133Z" fill="#f8c51b"/>
+<path d="M27 95 Q72 79 131 35" fill="none" stroke="#ffe46a" stroke-width="8" stroke-linecap="round"/>
+<path d="M115 34 L143 26 L136 54" fill="none" stroke="#ffe46a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="145" cy="133" rx="30" ry="13" fill="#a96500" stroke="#ffdf45" stroke-width="3"/>
+<path d="M115 132 V155 Q145 177 175 155 V132" fill="url(#sarCoin)" stroke="#b97800" stroke-width="3"/>
+<ellipse cx="145" cy="132" rx="30" ry="13" fill="url(#sarCoin)" stroke="#fff08a" stroke-width="3"/>
+<text x="145" y="151" text-anchor="middle" font-size="19" font-weight="900" fill="#17451c">SAR</text>
+<path d="M122 112 Q145 94 168 112" fill="none" stroke="#ffe36a" stroke-width="4"/>
+<circle cx="145" cy="108" r="13" fill="url(#sarCoin)" stroke="#fff08a" stroke-width="2"/>
+<text x="145" y="114" text-anchor="middle" font-size="15" font-weight="900" fill="#a05d00">﷼</text>
+</svg><div class="hero-center"><div class="brandline"><div class="brand">My Money <em>SAR</em></div><button id="languageBtn" class="lang">বাংলা ▾</button></div><div class="tagline">Your Personal Finance Tracker</div></div><div class="hero-profile"><img id="headPhoto" class="profile" alt="Profile"><div class="profile-name" id="headName">Sharif Mia</div></div></div><div class="slogan">— সঠিক হিসাব, সুন্দর জীবন —</div><span class="muted sync-indicator" id="syncStatus">● অনলাইন সিঙ্ক</span></header>
 <main class="wrap">
 <section id="home" class="view">
 <div class="metrics"><div class="metric"><div class="ico">💰</div><div><small data-bn="মোট আয়" data-en="Total Income">মোট আয়</small><strong id="income">SAR 0</strong></div></div><div class="metric"><div class="ico">👛</div><div><small data-bn="মোট খরচ" data-en="Total Expense">মোট খরচ</small><strong id="expense">SAR 0</strong></div></div><div class="metric"><div class="ico">🐷</div><div><small data-bn="অবশিষ্ট টাকা" data-en="Remaining">অবশিষ্ট টাকা</small><strong id="balance">SAR 0</strong></div></div><div class="metric"><div class="ico">📈</div><div><small data-bn="মাসিক সঞ্চয়" data-en="Monthly Savings">মাসিক সঞ্চয়</small><strong id="savingTotal">SAR 0</strong></div></div></div>
