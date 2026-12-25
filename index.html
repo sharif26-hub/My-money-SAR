@@ -163,6 +163,32 @@
  #auth .auth-secure-strip{font-size:9px}
 }
 
+
+/* FINAL FIX: use the complete approved portrait artwork as the login canvas.
+   Only live controls are layered over the matching artwork positions. */
+#auth{width:100%;max-width:none;height:100svh;min-height:620px;padding:0;margin:0;position:relative;display:block;overflow:hidden;background:#03451e url('./assets/login-design.webp') center center/100% 100% no-repeat}
+#auth .auth-brand,#auth .auth-secure-strip{display:none!important}
+#auth .auth-lang{position:absolute;z-index:8;top:1.8%;right:4%;width:22%;height:5.8%;padding:0;border:0;border-radius:40px;background:transparent;color:transparent;font-size:0}
+#auth .card{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:block;overflow:visible}
+#auth .auth-user{position:absolute;display:block;left:39%;top:24.1%;width:22%;height:14.3%;margin:0;border:5px solid #d9ad20;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 2px 8px #52390055}
+#auth .auth-title,#auth .card label{display:none!important}
+#auth .password-wrap{position:absolute;left:8.3%;top:46.2%;width:83.4%;height:8.4%;min-height:0;padding:0;border:0;border-radius:0;background:transparent;display:flex;align-items:center;gap:0}
+#auth .password-wrap>span{display:none}
+#auth .password-wrap input{position:absolute;left:16%;top:0;width:70%;height:100%;padding:0 4px;border:0;outline:0;background:transparent;color:#444;font-size:clamp(16px,4.2vw,27px);font-weight:400}
+#auth .password-wrap input::placeholder{color:#555;opacity:1}
+#auth #togglePassword{position:absolute;right:1%;top:0;width:13%;height:100%;border:0;background:transparent;color:transparent;font-size:0}
+#auth #loginBtn{position:absolute;left:8.3%;top:57.7%;width:83.4%;height:8.5%;min-height:0;margin:0;padding:0;border:0;border-radius:50px;background:transparent;color:transparent;font-size:0;box-shadow:none}
+#auth .auth-status{position:absolute;left:10%;top:66.7%;width:80%;min-height:18px;margin:0;text-align:center;font-size:12px;color:#a22;text-shadow:0 1px 2px #fff}
+#auth .auth-foot{display:none!important}
+@media(max-width:600px){
+ #auth{height:100svh;min-height:600px;background-size:100% 100%}
+ #auth .auth-user{border-width:4px}
+ #auth .password-wrap input{font-size:clamp(15px,4.4vw,22px)}
+}
+@media(max-width:370px){
+ #auth .password-wrap input{font-size:15px}
+}
+
 </style></head><body>
 <section id="auth" class="auth-wrap"><button type="button" id="authLanguageBtn" class="auth-lang">বাংলা ▾</button><div class="auth-brand"><svg class="auth-brand-logo" viewBox="0 0 200 200" role="img" aria-label="My Money SAR logo" xmlns="http://www.w3.org/2000/svg">
 <defs>
