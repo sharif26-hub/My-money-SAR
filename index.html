@@ -88,7 +88,7 @@ let currentUser=null,isAdmin=false,data=[],allAdminRows=[],unsub=null,registrati
 $("month").value=$("txmonth").value=todayStr.slice(0,7);$("start").value=`${now.getFullYear()}-01`;$("end").value=todayStr.slice(0,7);$("today").textContent=`আজ ${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()}`;
 const msg=t=>$("authMessage").textContent=t;
 function showAuth(which){["loginBox","signupBox","adminBox"].forEach(x=>$(x).classList.toggle("hidden",x!==which));msg("");}
-$("showSignup").onclick=()=>showAuth("signupBox");$("showAdmin").onclick=()=>showAuth("adminBox");$("backLogin").onclick=$("backLogin2").onclick=()=>showAuth("loginBox");
+if($("showSignup"))$("showSignup").onclick=()=>showAuth("signupBox");if($("showAdmin"))$("showAdmin").onclick=()=>showAuth("adminBox");if($("backLogin"))$("backLogin").onclick=()=>showAuth("loginBox");if($("backLogin2"))$("backLogin2").onclick=()=>showAuth("loginBox");
 function err(e){const m={
  "auth/invalid-email":"সঠিক ইমেইল দিন।",
  "auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
